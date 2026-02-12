@@ -1,0 +1,22 @@
+{
+    "timestamp": "20260205_214841",
+    "input": {
+        "n": 90,
+        "p": 42,
+        "k": 43,
+        "temperature": 20.5,
+        "humidity": 82,
+        "ph": 6.5,
+        "rainfall": 202
+    },
+    "result": {
+        "status": "success",
+        "prediction": "rice",
+        "advisory": {
+            "irrigation": "Flood irrigation required. Keep 5cm water level.",
+            "fertilizer": "Maintain NP ratio.",
+            "pest_risk": "Risk of Blast/Blight. Apply fungicide.",
+            "calendar": "Kharif: June-July (Sowing), Oct-Nov (Harvest)"
+        }
+    }
+}
