@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgriPredict | AI Farmer Advisor</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+    <div class="app-container" id="app">
+        <aside class="sidebar">
+            <div class="logo">
+                <i data-lucide="leaf"></i>
+                <span>AgriPredict</span>
+            </div>
+            <nav>
+                <div class="nav-item active" data-tab="dashboard">
+                    <i data-lucide="layout-dashboard"></i>
+                    <span>Dashboard</span>
+                </div>
+                <div class="nav-item" data-tab="predict">
+                    <i data-lucide="cpu"></i>
+                    <span>AI Prediction</span>
+                </div>
+                <div class="nav-item" data-tab="advisory">
+                    <i data-lucide="message-square"></i>
+                    <span>Advisories</span>
+                </div>
+                <div class="nav-item" data-tab="chat">
+                    <i data-lucide="bot"></i>
+                    <span>Ask Expert</span>
+                </div>
+                <div class="nav-item" data-tab="satellite">
+                    <i data-lucide="satellite"></i>
+                    <span>Satellite View</span>
+                </div>
+                <div class="nav-item" data-tab="settings">
+                    <i data-lucide="settings"></i>
+                    <span>Settings</span>
+                </div>
+                <div class="nav-item" id="install-btn" style="display:none; color: var(--primary);">
+                    <i data-lucide="download"></i>
+                    <span>Install App</span>
+                </div>
+                <div class="nav-item" id="logout-btn" style="margin-top:auto; color: #ef4444;">
+                    <i data-lucide="log-out"></i>
+                    <span>Logout</span>
+                </div>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <header>
+                <div class="header-search">
+                    <i data-lucide="search"></i>
+                    <input type="text" id="header-search-input" placeholder="Search crops, pests...">
+                </div>
+                <div class="header-actions">
+                    <div class="weather-pill">
+                        <i data-lucide="cloud-sun"></i>
+                        <span id="header-weather">28°C | Sunny</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard -->
+            <div id="dashboard-tab" class="tab-content active">
+                <div class="welcome-section">
+                    <h1>Hi, <span id="display-name">Farmer</span>! 🌾</h1>
+                    <p>Current farm health status and nutrient summary.</p>
+                </div>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3>Soil Health</h3>
+                        <p class="stat-value">Excellent</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Rainfall Prediction</h3>
+                        <p class="stat-value">Normal</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Active Crop</h3>
+                        <p class="stat-value" id="active-crop-name">Not Set</p>
+                    </div>
+                </div>
+                <div style="background:var(--bg-card); padding:2rem; border-radius:24px; box-shadow:var(--shadow);">
+                    <h3>Nutrient Analysis</h3>
+                    <canvas id="nutrientChart" height="100"></canvas>
+                </div>
+                <div
+                    style="background:var(--bg-card); padding:2rem; border-radius:24px; box-shadow:var(--shadow); margin-top:20px;">
+                    <h3>📍 Your Crop Journey</h3>
+                    <div id="crop-timeline" class="timeline-container">
+                        <p style="color:var(--text-muted);">No active crop set. Run a prediction and click "Start Crop
+                            Journey".</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Prediction -->
+            <div id="predict-tab" class="tab-content">
+                <div class="prediction-container">
+                    <div class="form-section">
+                        <h2>Predict Best Crop</h2>
+                        <form id="prediction-form">
+                            <div class="form-grid">
+                                <div class="input-group full">
+                                    <label>NPK Values (e.g. 90-42-43)</label>
+                                    <input type="text" name="npk" placeholder="N-P-K (Ratio)" value="90-42-43" required>
+                                </div>
+                                <div class="input-group"><label>Temperature (°C)</label><input type="number"
+                                        name="temperature" step="0.1" value="20.5" required></div>
+                                <div class="input-group"><label>Humidity (%)</label><input type="number" name="humidity"
+                                        step="0.1" value="82" required></div>
+                                <div class="input-group"><label>pH Level</label><input type="number" name="ph"
+                                        step="0.1" value="6.5" required></div>
+                                <div class="input-group"><label>Rainfall (mm)</label><input type="number"
+                                        name="rainfall" step="0.1" value="202" required></div>
+                                <button type="submit" class="submit-btn" id="predict-submit"
+                                    style="grid-column: span 2;">Generate AI Insight</button>
+                            </div>
+                        </form>
+                    </div>
+                    <div id="prediction-result" class="result-section"
+                        style="display:none; background:white; padding:2rem; border-radius:20px;">
+                        <h4 style="color:var(--primary); font-size:0.8rem; text-transform:uppercase;">Recommendation
+                        </h4>
+                        <h1 id="crop-name" style="font-size:3rem; margin:1rem 0;">Rice</h1>
+                        <button id="set-active-crop-btn" class="submit-btn"
+                            style="background:var(--secondary); margin-bottom:15px; width:100%;">
+                            <i data-lucide="check-circle"></i> Start Crop Journey
+                        </button>
+                        <hr style="margin:1rem 0; border:0; border-top:1px solid #eee;">
+                        <div id="advisory-box"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Advisory -->
+            <div id="advisory-tab" class="tab-content">
+                <h2>Personalized Advisories</h2>
+                <div class="advisory-list" id="full-advisory-list">
+                    <div class="advisory-item">No advisories yet. Run a prediction to see AI maintenance tips.</div>
+                </div>
+            </div>
+
+            <!-- Expert Chat -->
+            <div id="chat-tab" class="tab-content">
+                <h2>Ask the Expert</h2>
+                <div class="chat-container">
+                    <div class="chat-history" id="chat-history">
+                        <div class="chat-msg ai">Hello! Ask me about pests, irrigation, or seasons for your crops.</div>
+                    </div>
+                    <form id="chat-form">
+                        <input type="text" id="chat-input" placeholder="Type your question (e.g., 'pests in rice')..."
+                            required>
+                        <button type="submit" class="submit-btn" style="width: auto; margin:0;"><i
+                                data-lucide="send"></i></button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Satellite View -->
+            <div id="satellite-tab" class="tab-content">
+                <h2>Satellite Farm Analysis</h2>
+                <div class="satellite-container"
+                    style="background:var(--bg-card); padding:20px; border-radius:20px; position:relative; overflow:hidden;">
+                    <div id="map-view"
+                        style="height:400px; background:url('https://api.mapbox.com/styles/v1/mapbox/satellite-v9/static/77.5946,12.9716,14,0/800x600?access_token=PLACEHOLDER') center/cover; border-radius:15px; display:flex; align-items:center; justify-content:center; position:relative;">
+                        <!-- Fallback if no internet or mapbox key -->
+                        <div style="background:rgba(0,0,0,0.5); width:100%; height:100%; position:absolute;"></div>
+                        <h3 style="color:white; z-index:10; text-shadow:0 2px 4px rgba(0,0,0,0.5);">Simulating Satellite
+                            Feed...</h3>
+
+                        <!-- Simulated NDVI Overlay -->
+                        <div class="ndvi-overlay"
+                            style="position:absolute; top:20%; left:20%; width:60%; height:60%; background:radial-gradient(circle, rgba(46,125,50,0.4) 0%, rgba(255,160,0,0.2) 70%, transparent 100%); filter:blur(20px);">
+                        </div>
+                    </div>
+
+                    <div class="analysis-panel"
+                        style="margin-top:20px; display:grid; grid-template-columns:1fr 1fr; gap:20px;">
+                        <div class="stat-card">
+                            <h4>Vegetation Index (NDVI)</h4>
+                            <p class="stat-value" style="color:#2e7d32;">0.78 (Healthy)</p>
+                            <small>Based on chlorophyll reflection</small>
+                        </div>
+                        <div class="stat-card">
+                            <h4>Soil Moisture Est.</h4>
+                            <p class="stat-value" style="color:#38bdf8;">24% (Moderate)</p>
+                            <small>Surface reading analysis</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Settings -->
+            <div id="settings-tab" class="tab-content">
+                <h2>Account Settings</h2>
+                <div class="settings-grid">
+                    <div class="input-group full" style="margin-bottom:1rem;">
+                        <label>Preferred Language</label>
+                        <select style="width:100%; padding:10px; border-radius:8px;">
+                            <option>English</option>
+                            <option>Telugu</option>
+                            <option>Hindi</option>
+                        </select>
+                    </div>
+                    <div class="input-group full" style="margin-bottom:1rem;">
+                        <label>Notification Alerts</label>
+                        <input type="checkbox" checked> Receive weather alerts
+                    </div>
+                    <button class="submit-btn" style="grid-column: span 1;">Save Changes</button>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+    <script>lucide.createIcons();</script>
+</body>
+
+</html>

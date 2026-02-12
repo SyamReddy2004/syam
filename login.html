@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | AgriPredict</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            --primary: #2e7d32;
+            --primary-light: #4caf50;
+            --bg-light: #f8fafc;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: url('bg.webp') no-repeat center center fixed;
+            background-size: cover;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .login-container {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(15px);
+            padding: 3rem;
+            border-radius: 30px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 450px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .logo-area {
+            color: var(--primary);
+            margin-bottom: 2rem;
+        }
+
+        .logo-area i {
+            width: 64px;
+            height: 64px;
+        }
+
+        h1 {
+            margin-bottom: 0.5rem;
+            color: #1e293b;
+        }
+
+        p {
+            color: #64748b;
+            margin-bottom: 2rem;
+        }
+
+        .input-group {
+            margin-bottom: 1.5rem;
+            text-align: left;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+            color: #475569;
+        }
+
+        input {
+            width: 100%;
+            padding: 1rem;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+            outline: none;
+            font-family: inherit;
+            transition: border-color 0.3s;
+        }
+
+        input:focus {
+            border-color: var(--primary-light);
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 1rem;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(46, 125, 50, 0.2);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="login-container">
+        <div class="logo-area">
+            <i data-lucide="leaf"></i>
+        </div>
+        <h1>AgriPredict</h1>
+        <p>AI-Driven Climate-Resilient Agriculture</p>
+        <form id="login-form">
+            <div class="input-group">
+                <label>Farmer Name</label>
+                <input type="text" id="farmerName" placeholder="Enter your name" required>
+            </div>
+            <div class="input-group">
+                <label>Farm ID / Mobile</label>
+                <input type="text" id="farmId" placeholder="e.g. 9876543210" required>
+            </div>
+            <button type="submit" class="login-btn">Secure Login</button>
+        </form>
+    </div>
+
+    <script>
+        lucide.createIcons();
+        document.getElementById('login-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('farmerName').value;
+            localStorage.setItem('farmerName', name);
+            window.location.href = 'index.html';
+        });
+
+        // If already logged in, skip to index
+        if (localStorage.getItem('farmerName')) {
+            window.location.href = 'index.html';
+        }
+    </script>
+</body>
+
+</html>
